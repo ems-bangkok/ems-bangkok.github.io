@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ภารกิจพิเศษ ศูนย์เอราวัณ</title>
+<meta name="description" content="หน้ารวมภารกิจพิเศษที่ศูนย์เอราวัณจัดทีมการแพทย์ฉุกเฉินประจำจุด standby พร้อมลิงก์แผนที่ของแต่ละงาน">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ทีมปฏิบัติการประจำงานสำคัญ · ศูนย์เอราวัณ">
+<meta property="og:description" content="ภารกิจถัดไป เส้นเวลา และแผนที่จุด standby ของทุกงาน">
+<meta property="og:url" content="https://ems-bangkok.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: an operations board, sober because a royal ceremony is the next mission
+   IDEA the dispatch-room mission board: next job big with a clock, every job on one time rail
+   PICTURE countdown panel to the next mission + a full-width time rail of all missions
+   COLOUR white / near-black, rescue orange #ff5a1f as the one accent, grey for mourning missions
+   TYPE Prompt 600 display + IBM Plex Sans Thai text
+   LAYOUT laptop: title row, next-mission panel (countdown | checklist), rail, card grid; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#141518,#f1f2f4);--mut:light-dark(#5d626b,#a3a8b1);--line:light-dark(#e3e5e8,#2b2e33);--panel:light-dark(#f4f5f7,#1a1c1f);--acc:#ff5a1f;--accInk:light-dark(#c93d0b,#ff8a5c);--ok:light-dark(#16794a,#5fd39a);--wait:light-dark(#9a6200,#f2b84b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Prompt,"IBM Plex Sans Thai",sans-serif;font-weight:600;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(22px,2.6vw,28px)}
+h3{font-size:20px}
+a{color:inherit}
+.top{border-bottom:1px solid var(--line);padding-block:clamp(20px,3vw,36px)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.org{color:var(--mut);margin:0 0 6px}
+.src{color:var(--mut);font-size:14px;text-align:end;max-width:30em}
+.src b{color:var(--ink);font-weight:500}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--wait);margin-inline-end:6px;vertical-align:middle}
+.dot.on{background:var(--ok)}
+/* next mission */
+.next{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.nx-main{padding:clamp(20px,3vw,36px);background:var(--bg);border-inline-end:1px solid var(--line)}
+.nx-main.mourn{background:light-dark(#0f0f10,#050506);color:#f2f2f2;border-color:#000}
+.nx-main.mourn .lab,.nx-main.mourn .when{color:#b9b9b9}
+.lab{font-size:14px;color:var(--mut);margin:0 0 8px}
+.nx-main h2{font-size:clamp(24px,3vw,34px);margin-bottom:6px}
+.when{color:var(--mut);margin:0 0 22px}
+.count{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
+.count div{display:flex;align-items:baseline;gap:8px}
+.count b{font:700 clamp(56px,9vw,104px)/1 Prompt,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.count span{font-size:17px}
+.today b{color:var(--acc)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-weight:500;white-space:nowrap}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.nx-side{padding:clamp(20px,3vw,32px)}
+.nx-side h3{font-size:18px;margin-bottom:12px}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.chk li:first-child{border-top:0}
+.chk i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;background:var(--wait);margin-top:2px}
+.chk li.y i{background:var(--ok)}
+.chk small{display:block;color:var(--mut);font-size:14px}
+.note{margin-top:14px;font-size:14px;color:var(--mut)}
+/* rail */
+.railbox{margin-top:clamp(28px,4vw,44px)}
+.rail{position:relative;height:190px;margin-top:14px}
+.rail .ax{position:absolute;left:0;right:0;top:75px;height:4px;background:var(--line);border-radius:2px}
+.rail .past{position:absolute;left:0;top:75px;height:4px;background:var(--ink);border-radius:2px}
+.mo{position:absolute;top:166px;font-size:13px;color:var(--mut);transform:translateX(-50%);white-space:nowrap}
+.mo::before{content:"";position:absolute;left:50%;top:-86px;width:1px;height:8px;background:var(--mut)}
+.pin{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:max-content;max-width:180px;text-align:center}
+.pin.up{bottom:calc(100% - 88px)}.pin.dn{top:69px;flex-direction:column-reverse}
+.pin s{display:block;width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--acc);text-decoration:none}
+.pin.done s{background:var(--mut);box-shadow:0 0 0 1px var(--mut)}
+.pin.mourn s{background:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.pin em{font-style:normal;font-size:13px;line-height:1.3;padding:4px 0}
+.pin.dn em{padding-top:22px}
+.now{position:absolute;top:52px;height:50px;width:2px;background:var(--acc)}
+.now span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--accInk);font-weight:600;white-space:nowrap}
+/* list */
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#q{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,280px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card.mourn{background:light-dark(#f2f2f2,#18181a)}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--mut)}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.tag.up{border-color:var(--acc);color:var(--accInk)}
+.tag.live{background:var(--acc);border-color:var(--acc);color:#fff}
+.card p{margin:0;font-size:15px}
+.card .btns{margin-top:auto;padding-top:6px}
+.card .btn{min-height:40px;font-size:15px;padding:0 14px}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:14px;color:var(--mut);text-align:center}
+/* how-to */
+.how{border-top:1px solid var(--line)}
+.how>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px)}
+.how ol{margin:12px 0 0;padding-inline-start:1.3em}
+.how li{margin-bottom:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;white-space:nowrap}
+td code{font-size:14px;white-space:nowrap}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:820px){.next{grid-template-columns:minmax(0,1fr)}.nx-main{border-inline-end:0;border-bottom:1px solid var(--line)}.how>.wrap{grid-template-columns:minmax(0,1fr)}.src{text-align:start}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.rail{height:200px}.mo{top:176px}.mo::before{top:-96px}.pin{max-width:120px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div>
+    <p class="org">ศูนย์เอราวัณ สำนักการแพทย์ กรุงเทพมหานคร</p>
+    <h1>ทีมปฏิบัติการประจำงานสำคัญ</h1>
+  </div>
+  <p class="src" id="src"><span class="dot"></span>กำลังโหลดรายการภารกิจ…</p>
+</div></header>
+
+<main>
+<section class="band" aria-labelledby="nx-h"><div class="wrap">
+  <h2 id="nx-h" class="lab" style="font:inherit;font-size:14px;color:var(--mut)">ภารกิจถัดไป</h2>
+  <div id="next"></div>
+  <div class="railbox">
+    <h2>เส้นเวลาภารกิจ</h2>
+    <div class="rail" id="rail" aria-hidden="true"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0" aria-labelledby="all-h"><div class="wrap">
+  <div class="bar">
+    <h2 id="all-h">ภารกิจทั้งหมด <span id="cnt" style="color:var(--mut);font-weight:500"></span></h2>
+    <div class="seg" role="group" aria-label="กรองตามสถานะ">
+      <button type="button" data-f="all" aria-pressed="true">ทั้งหมด</button>
+      <button type="button" data-f="up" aria-pressed="false">กำลังจะมาถึง</button>
+      <button type="button" data-f="done" aria-pressed="false">เสร็จสิ้นแล้ว</button>
+    </div>
+    <input id="q" type="search" placeholder="ค้นหาชื่องาน" aria-label="ค้นหาชื่องาน">
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band how"><div class="wrap">
+  <div>
+    <h2>เพิ่มภารกิจใหม่</h2>
+    <ol>
+      <li>ทำเว็บแผนที่ของงานนั้นตาม playbook (1 งาน = 1 repo)</li>
+      <li>เพิ่ม 1 แถวในแท็บ <b>ภารกิจ</b> ของ Google Sheet หน้ารวมนี้</li>
+      <li>เปิดหน้านี้ใหม่ การ์ดและเส้นเวลาจะอัปเดตเอง ไม่ต้องแก้ GitHub</li>
+    </ol>
+    <p class="note">สถานะ "กำลังจะมาถึง / วันนี้ / เสร็จสิ้น" คำนวณจากวันที่ให้อัตโนมัติ</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>หัวตาราง</th><th>ตัวอย่าง</th></tr></thead>
+      <tbody>
+        <tr><td>ชื่องาน</td><td>งานพระราชทานเพลิงพระบรมศพ</td></tr>
+        <tr><td>วันที่เริ่ม / วันที่สิ้นสุด</td><td><code>16/12/2569</code> (ว่างได้ถ้าวันเดียว)</td></tr>
+        <tr><td>ธีม</td><td>ทั่วไป / ไว้ทุกข์ / ลอยกระทง</td></tr>
+        <tr><td>ลิงก์แผนที่ / ลิงก์ตัวอย่าง</td><td><code>https://…github.io/…/</code></td></tr>
+        <tr><td>Sheet ข้อมูล</td><td>เชื่อมแล้ว / รอลิงก์</td></tr>
+        <tr><td>หมายเหตุ</td><td>ข้อความสั้น</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  แผนที่ Motorlance หลัก: <a href="https://chuchubankblanc.github.io/motorlance_erawan_2570/">chuchubankblanc.github.io/motorlance_erawan_2570</a>
+</div></footer>
+
+<script src="config.js"></script>
+<script>
+{
+const C = window.HUB_CONFIG;
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY = 864e5;
+let missions = [], filter = 'all', query = '';
+
+function parseDate(s){
+  s = String(s || '').trim(); if(!s) return null;
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m) return new Date(+m[1], m[2]-1, +m[3]);
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if(m){ let y = +m[3]; if(y > 2400) y -= 543; return new Date(y, m[2]-1, +m[1]); }
+  m = s.match(/^Date\((\d+),(\d+),(\d+)/);           // gviz date
+  if(m) return new Date(+m[1], +m[2], +m[3]);
+  return null;
+}
+const fmt = (d, o) => d.toLocaleDateString('th-TH-u-ca-buddhist', o || {day:'numeric', month:'short', year:'numeric'});
+const range = m => m.e > m.s ? `${fmt(m.s,{day:'numeric',month:'short'})} – ${fmt(m.e)}` : fmt(m.s, {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+function status(m){ const t = today(); return t < m.s ? 'up' : t > m.e ? 'done' : 'live'; }
+const isMourn = m => /ไว้ทุกข์/.test(m.theme);
+const sheetOk = m => /เชื่อม|พร้อม|มี/.test(m.sheet) && !/รอ/.test(m.sheet);
+const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
+
+function normalise(list){
+  return list.map(r => {
+    const s = parseDate(r.start); if(!s || !r.name) return null;
+    const e = parseDate(r.end) || s;
+    return {...r, s, e, url: safeUrl(r.url), demo: safeUrl(r.demo), theme: r.theme || 'ทั่วไป', sheet: r.sheet || ''};
+  }).filter(Boolean).sort((a,b) => a.s - b.s);
+}
+
+function renderNext(){
+  const nx = missions.find(m => status(m) !== 'done');
+  const box = $('#next');
+  if(!nx){ box.innerHTML = '<div class="empty">ยังไม่มีภารกิจที่กำลังจะมาถึง เพิ่มแถวใหม่ในแท็บ "ภารกิจ" ของ Sheet</div>'; return; }
+  const st = status(nx), now = new Date(), diff = nx.s - now;
+  const d = Math.floor(diff / DAY), h = Math.floor(diff % DAY / 36e5);
+  const count = st === 'live'
+    ? `<div class="count today"><div><b>วันนี้</b><span>กำลังปฏิบัติภารกิจ</span></div></div>`
+    : `<div class="count"><div><b>${d}</b><span>วัน</span></div><div><b>${h}</b><span>ชั่วโมง</span></div></div>`;
+  const checks = [
+    [!!nx.url, 'เว็บแผนที่จุด standby', nx.url ? 'มีลิงก์แล้ว' : 'ยังไม่มีลิงก์'],
+    [sheetOk(nx), 'Google Sheet ข้อมูลจุดจอด', nx.sheet || 'ยังไม่ระบุ'],
+    [!!nx.demo, 'หน้าตัวอย่างข้อมูลจำลอง', nx.demo ? 'มีแล้ว ใช้ซ้อมก่อนวันงานได้' : 'ไม่มี'],
+  ];
+  box.innerHTML = `<div class="next">
+    <div class="nx-main ${isMourn(nx) ? 'mourn' : ''}">
+      <p class="lab">ธีม${esc(nx.theme)}</p>
+      <h2>${esc(nx.name)}</h2>
+      <p class="when">${esc(range(nx))}</p>
+      ${count}
+      <div class="btns">
+        ${nx.url ? `<a class="btn pri" href="${esc(nx.url)}">เปิดแผนที่จุด standby</a>` : ''}
+        ${nx.demo ? `<a class="btn" href="${esc(nx.demo)}">ดูหน้าตัวอย่าง</a>` : ''}
+      </div>
+    </div>
+    <div class="nx-side">
+      <h3>ความพร้อม</h3>
+      <ul class="chk">${checks.map(([y,t,s]) => `<li class="${y?'y':''}"><i>${y?'✓':'!'}</i><div>${esc(t)}<small>${esc(s)}</small></div></li>`).join('')}</ul>
+      ${nx.note ? `<p class="note">${esc(nx.note)}</p>` : ''}
+    </div></div>`;
+}
+
+function renderRail(){
+  const rail = $('#rail'); if(!missions.length){ rail.innerHTML = ''; return; }
+  const t = today();
+  let a = new Date(Math.min(missions[0].s, t)), b = new Date(Math.max(missions.at(-1).e, t));
+  a = new Date(a.getFullYear(), a.getMonth(), 1); b = new Date(b.getFullYear(), b.getMonth() + 2, 1);
+  const pct = d => ((d - a) / (b - a) * 100).toFixed(2);
+  let html = `<div class="ax"></div><div class="past" style="width:${pct(t)}%"></div>`;
+  for(let d = new Date(a.getFullYear(), a.getMonth() + 1, 1); d < b; d = new Date(d.getFullYear(), d.getMonth() + 1, 1))
+    html += `<div class="mo" style="left:${pct(d)}%">${esc(fmt(d, {month:'short', year:'2-digit'}))}</div>`;
+  html += `<div class="now" style="left:${pct(t)}%"><span>วันนี้</span></div>`;
+  html += missions.map((m, i) => {
+    const cls = [i % 2 ? 'dn' : 'up', status(m) === 'done' ? 'done' : '', isMourn(m) ? 'mourn' : ''].join(' ');
+    return `<div class="pin ${cls}" style="left:${pct(m.s)}%"><em>${esc(m.name)}<br>${esc(fmt(m.s, {day:'numeric', month:'short'}))}</em><s></s></div>`;
+  }).join('');
+  rail.innerHTML = html;
+}
+
+function renderGrid(){
+  const label = {up:['กำลังจะมาถึง','up'], live:['วันนี้','live'], done:['เสร็จสิ้นแล้ว','']};
+  const list = missions.slice().reverse().filter(m => {
+    const st = status(m);
+    if(filter === 'up' && st === 'done') return false;
+    if(filter === 'done' && st !== 'done') return false;
+    return !query || m.name.toLowerCase().includes(query);
+  });
+  $('#cnt').textContent = `${missions.length} งาน`;
+  $('#grid').innerHTML = list.length ? list.map(m => {
+    const [txt, cls] = label[status(m)];
+    return `<article class="card ${isMourn(m) ? 'mourn' : ''}">
+      <div class="meta"><span class="tag ${cls}">${txt}</span><span>${esc(range(m))}</span></div>
+      <h3>${esc(m.name)}</h3>
+      <div class="meta"><span>ธีม${esc(m.theme)}</span><span><span class="dot ${sheetOk(m) ? 'on' : ''}"></span>Sheet ${esc(m.sheet || 'ไม่ระบุ')}</span></div>
+      ${m.note ? `<p>${esc(m.note)}</p>` : ''}
+      <div class="btns">
+        ${m.url ? `<a class="btn" href="${esc(m.url)}">แผนที่</a>` : '<span class="tag">ยังไม่มีลิงก์แผนที่</span>'}
+        ${m.demo ? `<a class="btn" href="${esc(m.demo)}">ตัวอย่าง</a>` : ''}
+      </div></article>`;
+  }).join('') : '<div class="empty">ไม่พบภารกิจที่ตรงกับตัวกรอง</div>';
+}
+
+function render(){ renderNext(); renderRail(); renderGrid(); }
+
+function parseCSV(text){
+  const rows = []; let row = [], cur = '', q = false;
+  for(let i = 0; i < text.length; i++){
+    const c = text[i];
+    if(q){ if(c === '"'){ if(text[i+1] === '"'){ cur += '"'; i++; } else q = false; } else cur += c; }
+    else if(c === '"') q = true;
+    else if(c === ','){ row.push(cur); cur = ''; }
+    else if(c === '\n'){ row.push(cur); rows.push(row); row = []; cur = ''; }
+    else if(c !== '\r') cur += c;
+  }
+  if(cur || row.length){ row.push(cur); rows.push(row); }
+  return rows;
+}
+function fromSheet(rows){
+  const head = rows[0].map(h => h.trim());
+  const col = (...keys) => head.findIndex(h => keys.some(k => h.includes(k)));
+  const ix = {name: col('ชื่องาน','ภารกิจ'), start: col('เริ่ม','วันที่'), end: col('สิ้นสุด'), theme: col('ธีม'),
+    url: col('แผนที่'), demo: col('ตัวอย่าง'), sheet: col('Sheet','sheet'), note: col('หมายเหตุ')};
+  if(ix.end === ix.start) ix.end = -1;
+  return rows.slice(1).map(r => Object.fromEntries(Object.entries(ix).map(([k,i]) => [k, i >= 0 ? (r[i] || '').trim() : ''])));
+}
+function setSource(ok, msg){ $('#src').innerHTML = `<span class="dot ${ok ? 'on' : ''}"></span>${msg}`; }
+
+async function load(){
+  missions = normalise(C.fallback || []);
+  if(!C.sheetId){ setSource(false, 'ใช้รายการตั้งต้นใน config ยังไม่ได้เชื่อม Google Sheet'); render(); return; }
+  try{
+    const u = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(C.sheetId)}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(C.tab)}&t=${Date.now()}`;
+    const r = await fetch(u); if(!r.ok) throw new Error(r.status);
+    const list = normalise(fromSheet(parseCSV(await r.text())));
+    if(!list.length) throw new Error('empty');
+    missions = list;
+    const n = new Date();
+    setSource(true, `ข้อมูลจาก Google Sheet · อัปเดตเมื่อ <b>${esc(n.toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'}))} น.</b>`);
+  }catch(e){ setSource(false, 'โหลด Google Sheet ไม่ได้ แสดงรายการสำรองใน config'); }
+  render();
+}
+
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  filter = b.dataset.f;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  renderGrid();
+}));
+$('#q').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); renderGrid(); });
+setInterval(renderNext, 60000);
+load();
+}
+</script>
+</body>
+</html>
