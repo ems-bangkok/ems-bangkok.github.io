@@ -12,6 +12,9 @@ window.HUB_CONFIG = {
     {name:'งานพระราชทานเพลิงพระบรมศพ', start:'2026-12-16', end:'', theme:'ไว้ทุกข์',
      url:'https://ems-bangkok.github.io/royal-cremation-16Dec2569/',
      demo:'https://ems-bangkok.github.io/royal-cremation-16Dec2569/demo/',
-     sheet:'เชื่อมแล้ว', note:'ธีมไว้ทุกข์ เชื่อม Google Sheet จริงแล้ว'}
+     sheet:'เชื่อมแล้ว', note:'ธีมไว้ทุกข์ เชื่อม Google Sheet จริงแล้ว'},
+    {name:'งานพระบรมศพ ปฏิบัติการพิเศษ', start:'2026-12-17', end:'', theme:'ไว้ทุกข์',
+     url:'https://chaithawat-er-work.github.io/17december-operation/', demo:'',
+     sheet:'เชื่อมแล้ว', note:'ธีมไว้ทุกข์ ทีมชุดปฏิบัติการทางการแพทย์ standby รอบสนามหลวงและแม่น้ำเจ้าพระยา'}
   ]
 };
