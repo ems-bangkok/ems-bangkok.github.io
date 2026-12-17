@@ -33,6 +33,8 @@ a{color:inherit}
 .top{border-bottom:1px solid var(--line);padding-block:clamp(20px,3vw,36px)}
 .top .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
 .org{color:var(--mut);margin:0 0 6px}
+.brand{display:flex;align-items:center;gap:clamp(14px,2vw,22px)}
+.logo{width:clamp(64px,8vw,96px);height:auto;flex:none}
 .src{color:var(--mut);font-size:14px;text-align:end;max-width:30em}
 .src b{color:var(--ink);font-weight:500}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--wait);margin-inline-end:6px;vertical-align:middle}
@@ -113,9 +115,12 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </head>
 <body>
 <header class="band top"><div class="wrap">
-  <div>
+  <div class="brand">
+    <img class="logo" src="assets/logo-msd-bw.png" width="96" height="103" alt="ตราสำนักการแพทย์ กรุงเทพมหานคร">
+    <div>
     <p class="org">ศูนย์เอราวัณ สำนักการแพทย์ กรุงเทพมหานคร</p>
     <h1>ทีมปฏิบัติการประจำงานสำคัญ</h1>
+    </div>
   </div>
   <p class="src" id="src"><span class="dot"></span>กำลังโหลดรายการภารกิจ…</p>
 </div></header>
